@@ -1,12 +1,12 @@
 # Default repository ownership (covers every path)
-* @noru-tech/engineering
+* @bipthelin @siamchoudhury
 
 # Security, compliance, infrastructure, and privacy-sensitive paths
-/.github/ @noru-tech/security
-/.noru/ @noru-tech/security
-/.fides/ @noru-tech/security
-/infra/ @noru-tech/security
-/security/ @noru-tech/security
-/SECURITY.md @noru-tech/security
-/src/ai/ @noru-tech/security
-/src/db/ @noru-tech/security
+/.github/ @bipthelin @siamchoudhury
+/.noru/ @bipthelin @siamchoudhury
+/.fides/ @bipthelin @siamchoudhury
+/infra/ @bipthelin @siamchoudhury
+/security/ @bipthelin @siamchoudhury
+/SECURITY.md @bipthelin @siamchoudhury
+/src/ai/ @bipthelin @siamchoudhury
+/src/db/ @bipthelin @siamchoudhury

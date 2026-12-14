@@ -7,7 +7,7 @@ source:
   commit_sha: "04f96f3759749b3c852dba230fbcf6ed7567718f"
   branch: main
   generated_by: ai-inventory@0.17.1
-  derived_digest: "7ccc06d2c583b4841c14ce9c259869c7ec39e0ab613c743ae7a8f212b3384bdc"
+  derived_digest: "ac6812856011f7d4ae68ba5021a4388969a13b8ee2f7e115a8f5bdacb0a766b4"
 providers:
   - key: openai
     vendor_name: OpenAI

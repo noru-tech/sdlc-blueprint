@@ -27,6 +27,9 @@ jobs:
       - name: run unit and governance tests
         run: npm test
 
+      - name: run repository hygiene and conformance checks
+        run: npm run check
+
       - name: generate CycloneDX 1.5 SBOM
         run: npm run sbom -- "${RUNNER_TEMP}/sbom.cdx.json"
 

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/noru-tech/sdlc-blueprint/security/advisories/new
+    about: Report privately; see SECURITY.md. Do not open a public issue for an unfixed vulnerability.
+  - name: Noru GRC Engineering toolkit
+    url: https://github.com/noru-tech/noru-grc-engineering/issues
+    about: Bugs or feature requests in the noru-grc-engineering CLI, plugins, or GitHub Actions belong there.
+  - name: Noru product support
+    url: https://noru.tech
+    about: Questions about your Noru organization, account, or hosted compliance data belong with Noru support.

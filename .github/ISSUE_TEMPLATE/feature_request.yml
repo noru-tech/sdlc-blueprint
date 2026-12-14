@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a new compliance example, workflow pattern, or framework mapping for the blueprint
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please check `KNOWN-LIMITATIONS.md` and `CONTRIBUTING.md` first. This blueprint keeps zero
+        external runtime dependencies and never includes private customer data or human-owned
+        policies/pen-test reports.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Compliance or SDLC scenario
+      description: Which framework control, evidence artifact, or SDLC stage should the blueprint demonstrate?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed addition
+      description: Which files, manifests, or workflow checks would demonstrate it cleanly?
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How should it be verified in CI?
+      description: Every claim in the blueprint gets an automated check (`npm test`, `npm run check`, or workflow step).

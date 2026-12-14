@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a broken workflow, invalid manifest, or inaccurate control mapping in the blueprint
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This repository and its issues are public. Never paste an API key, token, customer
+        identifier, or output captured from a real organization.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Blueprint area
+      options:
+        - GitHub Actions workflow (ci, compliance, release, backup, codeql, scorecard)
+        - Privacy Data Map (.fides/datamap.yml)
+        - AI Inventory (.noru/ai-inventory.yml)
+        - Open Threat Model (security/app.otm.json)
+        - Infrastructure (infra/main.tf, infra/Dockerfile)
+        - Sample application or tests (src/, tests/)
+        - Documentation or control matrix
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include relevant command output or workflow logs with any identifying details redacted.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Public-repository check
+      options:
+        - label: This issue contains no credential, customer identifier, or real organization data.
+          required: true
