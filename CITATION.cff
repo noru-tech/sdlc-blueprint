@@ -13,6 +13,12 @@ authors:
 repository-code: https://github.com/noru-tech/sdlc-blueprint
 url: https://github.com/noru-tech/sdlc-blueprint
 license: MIT
+# Archived on Zenodo; resolves to the Zenodo record for this repository.
+doi: 10.5281/zenodo.25197624
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25197624
+    description: Zenodo DOI for archived releases of sdlc-blueprint.
 version: "1.0.0"
 date-released: 2026-12-14
 keywords:

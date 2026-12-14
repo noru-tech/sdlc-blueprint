@@ -36,5 +36,5 @@ Zero runtime dependencies (Node.js built-ins only). MIT licensed.
 - [Contributing](https://github.com/noru-tech/sdlc-blueprint/blob/main/CONTRIBUTING.md)
 - [Governance](https://github.com/noru-tech/sdlc-blueprint/blob/main/GOVERNANCE.md)
 - [Code of Conduct](https://github.com/noru-tech/sdlc-blueprint/blob/main/CODE_OF_CONDUCT.md)
-- [Citation metadata](https://github.com/noru-tech/sdlc-blueprint/blob/main/CITATION.cff)
+- [Citation metadata](https://github.com/noru-tech/sdlc-blueprint/blob/main/CITATION.cff) (Zenodo DOI: `10.5281/zenodo.25197624`)
 - [Changelog](https://github.com/noru-tech/sdlc-blueprint/blob/main/CHANGELOG.md)
