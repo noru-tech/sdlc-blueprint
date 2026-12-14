@@ -1,5 +1,7 @@
 # Noru SDLC Blueprint
 
+[![Release](https://img.shields.io/github/v/release/noru-tech/sdlc-blueprint)](https://github.com/noru-tech/sdlc-blueprint/releases/latest)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25197624.svg)](https://doi.org/10.5281/zenodo.25197624)
 [![CI](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/ci.yml)
 [![Compliance](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/compliance.yml/badge.svg)](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/compliance.yml)
 [![CodeQL](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/codeql.yml/badge.svg)](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/codeql.yml)
@@ -124,7 +126,7 @@ npm run sbom -- /tmp/sbom.cdx.json
 
 ## Citing This Repository
 
-This repository ships machine-readable [CITATION.cff](./CITATION.cff) and [.zenodo.json](./.zenodo.json) metadata (GitHub renders the **Cite this repository** button in the sidebar).
+Releases are archived on Zenodo under DOI [10.5281/zenodo.25197624](https://doi.org/10.5281/zenodo.25197624). Machine-readable [CITATION.cff](./CITATION.cff) and [.zenodo.json](./.zenodo.json) metadata are included (GitHub also renders the **Cite this repository** button in the sidebar).
 
 ```bibtex
 @software{noru_sdlc_blueprint_2026,
@@ -133,7 +135,8 @@ This repository ships machine-readable [CITATION.cff](./CITATION.cff) and [.zeno
   year         = {2026},
   version      = {1.0.0},
   license      = {MIT},
-  url          = {https://github.com/noru-tech/sdlc-blueprint}
+  doi          = {10.5281/zenodo.25197624},
+  url          = {https://doi.org/10.5281/zenodo.25197624}
 }
 ```
 
