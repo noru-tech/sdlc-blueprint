@@ -2,6 +2,13 @@
 
 All notable changes to this blueprint repository are documented in this file.
 
+## Unreleased
+
+### Added
+- Citation and archive metadata (`CITATION.cff`, `.zenodo.json`) and LLM index (`llms.txt`).
+- Open-source community and governance documentation (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `SUPPORT.md`, `AGENTS.md`, `NOTICE`, `KNOWN-LIMITATIONS.md`, `docs/openssf-best-practices.md`, and `.github/ISSUE_TEMPLATE/`).
+- CodeQL SAST (`.github/workflows/codeql.yml`), OpenSSF Scorecard (`.github/workflows/scorecard.yml`), `.editorconfig`, `.gitattributes`, and automated repository hygiene checker (`scripts/check_repo.mjs`).
+
 ## [1.0.0] - 2026-12-14
 
 ### Added

@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/ci.yml)
 [![Compliance](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/compliance.yml/badge.svg)](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/compliance.yml)
+[![CodeQL](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/codeql.yml/badge.svg)](https://github.com/noru-tech/sdlc-blueprint/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/noru-tech/sdlc-blueprint/badge)](https://scorecard.dev/viewer/?uri=github.com/noru-tech/sdlc-blueprint)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 Reference repository demonstrating end-to-end **SDLC, Privacy Data Map, and AI Inventory**
@@ -109,5 +111,35 @@ canonical proof predicates in Noru so evidence qualifies consistently across fra
 
 ```bash
 npm test
+npm run check
 npm run sbom -- /tmp/sbom.cdx.json
 ```
+
+## Trust & Open-Source Practices
+
+- **Pinned, least-privilege workflows.** Every workflow declares top-level `permissions: contents: read` and pins every third-party GitHub Action to a 40-character commit SHA; `npm run check` fails CI otherwise.
+- **Static analysis & supply-chain checks.** [CodeQL](./.github/workflows/codeql.yml) scans JavaScript/TypeScript and GitHub Actions; [OpenSSF Scorecard](./.github/workflows/scorecard.yml) publishes weekly results; [docs/openssf-best-practices.md](./docs/openssf-best-practices.md) maps every criterion to repository evidence.
+- **Honest scope boundaries.** See [KNOWN-LIMITATIONS.md](./KNOWN-LIMITATIONS.md) for what this blueprint proves and what remains human-owned.
+- **Private vulnerability reporting.** Follow [SECURITY.md](./SECURITY.md) or submit a [private security advisory](https://github.com/noru-tech/sdlc-blueprint/security/advisories/new).
+
+## Citing This Repository
+
+This repository ships machine-readable [CITATION.cff](./CITATION.cff) and [.zenodo.json](./.zenodo.json) metadata (GitHub renders the **Cite this repository** button in the sidebar).
+
+```bibtex
+@software{noru_sdlc_blueprint_2026,
+  author       = {{Noru}},
+  title        = {{sdlc-blueprint: reference repository for full SDLC, Privacy Data Map, and AI Inventory compliance automation}},
+  year         = {2026},
+  version      = {1.0.0},
+  license      = {MIT},
+  url          = {https://github.com/noru-tech/sdlc-blueprint}
+}
+```
+
+## Community & Governance
+
+- [Contributing guidelines](./CONTRIBUTING.md) · [Code of Conduct](./CODE_OF_CONDUCT.md) · [Governance](./GOVERNANCE.md) · [Support](./SUPPORT.md)
+- [AI agent instructions](./AGENTS.md) · [LLM index (`llms.txt`)](./llms.txt) · [Third-party attributions (`NOTICE`)](./NOTICE) · [Changelog](./CHANGELOG.md)
+
+Maintained by [Noru](https://noru.tech), a continuous compliance platform.

@@ -1,4 +1,4 @@
-# Digest-pinned Node 22 LTS slim image; non-root runtime user.
+# Digest-pinned Node 26 LTS slim image; non-root runtime user.
 FROM node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
 
 WORKDIR /app

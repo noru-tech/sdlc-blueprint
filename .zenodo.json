@@ -1,0 +1,37 @@
+{
+  "title": "sdlc-blueprint: reference repository for full SDLC, Privacy Data Map, and AI Inventory compliance automation",
+  "upload_type": "software",
+  "description": "<p>Reference repository demonstrating end-to-end Software Development Lifecycle (SDLC), Privacy Data Map (Fideslang), and AI Inventory compliance evidence collection for ISO/IEC 27001 &amp; 27002:2022, SOC 2, FedRAMP 20x, GDPR, ISO/IEC 42001, and the EU AI Act. Works out of the box with both Noru Code and OIDC-authenticated CI/CD workflows built on noru-grc-engineering.</p>",
+  "creators": [
+    {
+      "name": "Noru"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "SDLC",
+    "compliance",
+    "GRC",
+    "ISO 27001",
+    "SOC 2",
+    "FedRAMP",
+    "GDPR",
+    "ISO 42001",
+    "EU AI Act",
+    "Fideslang",
+    "SBOM",
+    "SLSA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/noru-tech/sdlc-blueprint",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/noru-tech/noru-grc-engineering",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

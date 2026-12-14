@@ -1,0 +1,40 @@
+# sdlc-blueprint
+
+> Open-source reference repository demonstrating full SDLC, Privacy Data Map (Fideslang), and AI Inventory compliance automation for ISO/IEC 27001/27002, SOC 2, FedRAMP 20x, GDPR, ISO/IEC 42001, and the EU AI Act.
+
+Designed to work with both Noru collection paths out of the box:
+1. **Noru Code (GitHub App):** Connect the repository in Noru for continuous automated SDLC, Privacy Data Map, and AI Inventory evidence.
+2. **`noru-grc-engineering` + CI/CD OIDC:** Validate committed manifests offline on pull requests and exchange GitHub Actions OIDC tokens (`POST /v1/oidc/token`) on `main` and weekly schedules to push structured SDLC evidence (`POST /v1/sdlc/evidence/batch`), Privacy Data Maps (`POST /v1/privacy/datamaps`), and AI Inventories (`POST /v1/ai-register/inventory`).
+
+Zero runtime dependencies (Node.js built-ins only). MIT licensed.
+
+## Key files
+
+- [README](https://github.com/noru-tech/sdlc-blueprint/blob/main/README.md): Dual-path quick start, repository layout, and framework control matrix
+- [Sample HTTP API](https://github.com/noru-tech/sdlc-blueprint/blob/main/src/server.mjs): Hardened Node HTTP server with security headers and payload bounds
+- [Sample AI feature](https://github.com/noru-tech/sdlc-blueprint/blob/main/src/ai/summarizer.mjs): LLM client with `store: false`, operator kill switch, and EU AI Act Art. 50 disclosure
+- [Sample SQL schema](https://github.com/noru-tech/sdlc-blueprint/blob/main/src/db/schema.sql): Relational personal-data schema paired with `.fides/datamap.yml`
+- [Privacy Data Map](https://github.com/noru-tech/sdlc-blueprint/blob/main/.fides/datamap.yml): Validated Fideslang privacy data map
+- [AI Inventory](https://github.com/noru-tech/sdlc-blueprint/blob/main/.noru/ai-inventory.yml): Validated AI inventory manifest (`noru-grc-engineering` schema)
+- [Open Threat Model](https://github.com/noru-tech/sdlc-blueprint/blob/main/security/app.otm.json): OTM 0.2.0 assets, trust zones, threats, and mitigations
+- [Hardened Terraform](https://github.com/noru-tech/sdlc-blueprint/blob/main/infra/main.tf) & [Digest-pinned Dockerfile](https://github.com/noru-tech/sdlc-blueprint/blob/main/infra/Dockerfile)
+
+## Workflows & enforcement
+
+- [CI workflow](https://github.com/noru-tech/sdlc-blueprint/blob/main/.github/workflows/ci.yml): Tests, repo hygiene check, CycloneDX 1.5 SBOM, OTM and Dockerfile checks
+- [Compliance workflow](https://github.com/noru-tech/sdlc-blueprint/blob/main/.github/workflows/compliance.yml): Offline AI Inventory & Privacy Data Map validation + fork-safe OIDC push
+- [Release workflow](https://github.com/noru-tech/sdlc-blueprint/blob/main/.github/workflows/release.yml): Production environment gate, CycloneDX SBOM, and SLSA build provenance
+- [CodeQL workflow](https://github.com/noru-tech/sdlc-blueprint/blob/main/.github/workflows/codeql.yml): SAST for JavaScript/TypeScript and GitHub Actions
+- [OpenSSF Scorecard workflow](https://github.com/noru-tech/sdlc-blueprint/blob/main/.github/workflows/scorecard.yml): Supply-chain checks published to scorecard.dev
+- [Branch ruleset template](https://github.com/noru-tech/sdlc-blueprint/blob/main/.github/rulesets/main-protection.json)
+
+## Governance, trust, and citation
+
+- [Security Policy](https://github.com/noru-tech/sdlc-blueprint/blob/main/SECURITY.md)
+- [Known Limitations](https://github.com/noru-tech/sdlc-blueprint/blob/main/KNOWN-LIMITATIONS.md)
+- [OpenSSF Best Practices](https://github.com/noru-tech/sdlc-blueprint/blob/main/docs/openssf-best-practices.md)
+- [Contributing](https://github.com/noru-tech/sdlc-blueprint/blob/main/CONTRIBUTING.md)
+- [Governance](https://github.com/noru-tech/sdlc-blueprint/blob/main/GOVERNANCE.md)
+- [Code of Conduct](https://github.com/noru-tech/sdlc-blueprint/blob/main/CODE_OF_CONDUCT.md)
+- [Citation metadata](https://github.com/noru-tech/sdlc-blueprint/blob/main/CITATION.cff)
+- [Changelog](https://github.com/noru-tech/sdlc-blueprint/blob/main/CHANGELOG.md)
