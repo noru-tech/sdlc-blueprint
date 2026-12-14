@@ -1,5 +1,5 @@
 # Digest-pinned Node 22 LTS slim image; non-root runtime user.
-FROM node:22-slim@sha256:93d68b76832c20c5c750304825b3782c614c1b70782c31786524279207b42719
+FROM node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
 
 WORKDIR /app
 COPY --chown=node:node package.json ./
