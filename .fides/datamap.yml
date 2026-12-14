@@ -1,0 +1,54 @@
+# Fideslang privacy data map for noru-tech/sdlc-blueprint.
+# Published to Noru via POST /v1/privacy/datamaps (or automatically by Noru Code).
+
+dataset:
+  - fides_key: blueprint_postgres
+    name: SDLC Blueprint PostgreSQL Database
+    description: Primary relational database storing customer accounts and support tickets.
+    collections:
+      - name: accounts
+        description: Registered user accounts for the support portal.
+        fields:
+          - name: email
+            data_categories:
+              - user.contact.email
+          - name: full_name
+            data_categories:
+              - user.name
+          - name: password_hash
+            data_categories:
+              - user.authorization.password
+          - name: last_login_ip
+            data_categories:
+              - user.device.ip_address
+      - name: support_tickets
+        description: Customer-submitted support tickets and reviewed AI summaries.
+        fields:
+          - name: subject
+            data_categories:
+              - user.content
+          - name: body
+            data_categories:
+              - user.content
+          - name: ai_summary
+            data_categories:
+              - user.content
+
+system:
+  - fides_key: sdlc_blueprint_api
+    name: SDLC Blueprint Support API
+    description: Node 22 HTTP API serving support ticket triage and summarization.
+    system_type: Application
+    dataset_references:
+      - blueprint_postgres
+    privacy_declarations:
+      - name: Account authentication and support ticket handling
+        data_use: essential.service
+        data_subjects:
+          - customer
+        data_categories:
+          - user.contact.email
+          - user.name
+          - user.authorization.password
+          - user.device.ip_address
+          - user.content

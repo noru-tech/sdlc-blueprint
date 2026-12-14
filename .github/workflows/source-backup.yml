@@ -1,0 +1,34 @@
+name: Source Backup
+
+on:
+  schedule:
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    name: Scheduled off-platform repository backup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: create verified git bundle backup
+        run: |
+          git bundle create "${RUNNER_TEMP}/sdlc-blueprint.bundle" --all
+          git bundle verify "${RUNNER_TEMP}/sdlc-blueprint.bundle"
+          sha256sum "${RUNNER_TEMP}/sdlc-blueprint.bundle"
+
+      - name: mirror to off-platform target (when configured)
+        env:
+          BACKUP_MIRROR_URL: ${{ vars.BACKUP_MIRROR_URL }}
+        run: |
+          if [ -z "${BACKUP_MIRROR_URL}" ]; then
+            echo "BACKUP_MIRROR_URL not configured — verified local bundle only."
+            exit 0
+          fi
+          echo "Configured mirror target detected; push using your dedicated backup credential."

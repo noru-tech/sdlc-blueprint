@@ -1,0 +1,14 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "email": "alice.synthetic@example.com",
+    "full_name": "Alice Synthetic",
+    "role": "support_reviewer"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "email": "bob.synthetic@example.org",
+    "full_name": "Bob Synthetic",
+    "role": "security_engineer"
+  }
+]

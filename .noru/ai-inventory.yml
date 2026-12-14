@@ -1,0 +1,87 @@
+# AI Inventory manifest for noru-tech/sdlc-blueprint.
+# Conforms to noru-grc-engineering/contract/ai-inventory.schema.json.
+version: 0.1.0
+piece: ai-inventory
+source:
+  slug: noru-tech/sdlc-blueprint
+  commit_sha: "04f96f3759749b3c852dba230fbcf6ed7567718f"
+  branch: main
+  generated_by: ai-inventory@0.17.1
+  derived_digest: "7ccc06d2c583b4841c14ce9c259869c7ec39e0ab613c743ae7a8f212b3384bdc"
+providers:
+  - key: openai
+    vendor_name: OpenAI
+    category: software_as_a_service
+    endpoints:
+      - https://api.openai.com/v1/responses
+    claims:
+      - kind: zero_retention
+        value: API calls explicitly pass store=false so ticket summaries are not retained for training
+        source:
+          type: repo_config
+          ref: src/ai/summarizer.mjs:46
+        interpretation:
+          owner: security@noru.tech
+          decided_at: "2026-12-14"
+          expires_at: "2027-06-14"
+          rationale: >
+            Verified directly in src/ai/summarizer.mjs that store is set to false on every API call.
+    refs:
+      - src/ai/summarizer.mjs:11
+      - src/ai/summarizer.mjs:46
+    interpretation:
+      owner: security@noru.tech
+      decided_at: "2026-12-14"
+      next_review_due: "2027-06-14"
+      rationale: >
+        Confirmed OpenAI is the only external LLM provider referenced by this blueprint repository.
+ai_systems:
+  - key: ticket-summarizer
+    name: Support Ticket Summarizer
+    purpose: Produces a two-sentence summary of inbound support tickets for human review.
+    provider: openai
+    models:
+      - gpt-4o-mini
+    deployment: hosted_api
+    autonomy: assistive
+    human_oversight:
+      - type: human_approval_gate
+        description: Support agents review every AI summary before any customer response is sent.
+        refs:
+          - src/ai/summarizer.mjs:21
+      - type: override_or_kill_switch
+        description: Setting AI_SUMMARIZER_ENABLED=false immediately disables all LLM calls.
+        refs:
+          - src/ai/summarizer.mjs:14
+    inputs:
+      description: Support ticket subject and body text.
+      data_categories:
+        - user.content
+      refs:
+        - src/server.mjs:56
+    outputs:
+      description: Two-sentence summary paired with explicit EU AI Act Art. 50 disclosure metadata.
+      refs:
+        - src/ai/summarizer.mjs:18
+    evals:
+      suites:
+        - name: summarizer-disclosure-and-killswitch
+          path: tests/server.test.mjs
+          measures:
+            - EU AI Act Art. 50 disclosure metadata presence
+            - Kill switch enforcement
+      ci_gated: true
+      refs:
+        - .github/workflows/ci.yml:27
+    data_categories:
+      - user.content
+    refs:
+      - src/ai/summarizer.mjs:18
+      - src/server.mjs:56
+    interpretation:
+      owner: security@noru.tech
+      decided_at: "2026-12-14"
+      expires_at: "2027-06-14"
+      rationale: >
+        Reviewed end to end: assistive-only, human-reviewed output, zero-retention request flag,
+        operator kill switch, and explicit Art. 50 AI-generated disclosure.

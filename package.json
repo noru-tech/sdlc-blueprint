@@ -1,0 +1,16 @@
+{
+  "name": "@noru-tech/sdlc-blueprint",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference repository demonstrating full SDLC, Privacy Data Map, and AI Inventory compliance automation with Noru Code and noru-grc-engineering.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "sbom": "node scripts/generate-sbom.mjs"
+  },
+  "license": "MIT"
+}

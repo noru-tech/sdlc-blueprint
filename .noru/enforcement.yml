@@ -1,0 +1,38 @@
+version: 1
+adoption:
+  mode: strict
+pieces:
+  ai-inventory:
+    required: true
+    fail_on:
+      - drift
+      - invalid
+      - expired
+  privacy-datamap:
+    required: true
+    fail_on:
+      - drift
+      - invalid
+      - expired
+reviews:
+  minimum_approvals: 1
+  dismiss_stale_approvals: true
+  require_last_push_approval: true
+  require_code_owner_review: true
+  require_thread_resolution: true
+ownership:
+  grc_reviewers: "@noru-tech/security"
+  privacy_reviewers: "@noru-tech/security"
+  security_reviewers: "@noru-tech/security"
+  break_glass: "@noru-tech/security"
+exceptions:
+  maximum_days: 90
+  require_named_owner: true
+  require_rationale: true
+github:
+  target: default_branch
+  scope: repository
+  ruleset_name: "Protect main (SDLC Blueprint)"
+  required_check: "Noru GRC / validate"
+  action_sha: "4f33359b2f1920bf2fcaffb6248976be6da987d5"
+  enforcement: active

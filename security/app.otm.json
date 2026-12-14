@@ -1,0 +1,87 @@
+{
+  "otmVersion": "0.2.0",
+  "project": {
+    "name": "SDLC Blueprint Service",
+    "id": "noru-sdlc-blueprint",
+    "description": "Reference web API with personal-data storage and AI-assisted ticket summarization."
+  },
+  "representations": [],
+  "assets": [
+    {
+      "id": "asset-accounts-db",
+      "name": "Account & Support Ticket Database",
+      "description": "Stores customer email, display name, password hashes, and support tickets.",
+      "risk": { "confidentiality": 80, "integrity": 80, "availability": 70 }
+    },
+    {
+      "id": "asset-ai-summarizer",
+      "name": "Ticket Summarizer Endpoint",
+      "description": "Calls external LLM API with store=false and EU AI Act Art. 50 disclosure.",
+      "risk": { "confidentiality": 70, "integrity": 70, "availability": 50 }
+    }
+  ],
+  "trustZones": [
+    {
+      "id": "tz-internet",
+      "name": "Public Internet",
+      "risk": { "trustRating": 10 }
+    },
+    {
+      "id": "tz-app",
+      "name": "Application Runtime",
+      "risk": { "trustRating": 80 }
+    }
+  ],
+  "components": [
+    {
+      "id": "comp-http-api",
+      "name": "Node HTTP API",
+      "type": "service",
+      "parent": { "trustZone": "tz-app" }
+    }
+  ],
+  "dataflows": [],
+  "threats": [
+    {
+      "id": "T-01",
+      "name": "Prompt injection or unintended PII retention in external LLM provider",
+      "description": "Ticket body content could be retained for model training or leak across tenants if zero-retention is not enforced.",
+      "categories": ["Information Disclosure"],
+      "risk": { "likelihood": 40, "impact": 80 }
+    },
+    {
+      "id": "T-02",
+      "name": "Unreviewed or malicious code merged to production",
+      "description": "Direct push or unapproved pull request introduces backdoor or weakens security headers.",
+      "categories": ["Tampering", "Elevation of Privilege"],
+      "risk": { "likelihood": 30, "impact": 90 }
+    },
+    {
+      "id": "T-03",
+      "name": "Supply-chain compromise via floating GitHub Actions or container tags",
+      "description": "Mutable action tags or container tags could execute untrusted code during build or runtime.",
+      "categories": ["Tampering"],
+      "risk": { "likelihood": 40, "impact": 90 }
+    }
+  ],
+  "mitigations": [
+    {
+      "id": "M-01",
+      "name": "Zero-retention API parameter, kill switch, and Art. 50 disclosure",
+      "description": "Summarizer passes store=false, exposes AI_SUMMARIZER_ENABLED kill switch, and marks outputs aiGenerated=true.",
+      "riskReduction": 70
+    },
+    {
+      "id": "M-02",
+      "name": "Branch protection ruleset, CODEOWNERS, and production environment reviewers",
+      "description": "main requires PR approvals, CODEOWNERS review, passing CI checks, and production deployments require reviewer approval.",
+      "riskReduction": 85
+    },
+    {
+      "id": "M-03",
+      "name": "SHA-pinned GitHub Actions, digest-pinned Dockerfile, SBOM, and SLSA provenance",
+      "description": "All third-party actions use 40-char commit SHAs, Dockerfile uses @sha256 digest, and release generates SBOM + build provenance.",
+      "riskReduction": 85
+    }
+  ]
+}

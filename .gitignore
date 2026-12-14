@@ -1,0 +1,6 @@
+node_modules/
+.noru/.cache/
+sbom.cdx.json
+*.sarif
+.env
+.env.*

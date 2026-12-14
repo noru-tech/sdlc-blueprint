@@ -1,0 +1,103 @@
+name: Compliance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compliance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sdlc-verify:
+    name: Compliance / sdlc-verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: noru-tech/noru-grc-engineering
+          ref: 787499106b7e1899dd9a07c3e123e3bd482a05aa # feat/sdlc-evidence-push
+          path: .noru-toolkit
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: validate AI Inventory manifest
+        run: |
+          python3 .noru-toolkit/plugins/ai-inventory/scripts/validate_manifest.py \
+            .noru/ai-inventory.yml
+
+      - name: validate Fideslang Privacy Data Map
+        run: |
+          python3 .noru-toolkit/plugins/privacy-datamap/scripts/publish_datamap.py \
+            .fides/datamap.yml
+
+      - name: generate CycloneDX SBOM and run offline SDLC posture dry-run
+        run: |
+          npm run sbom -- "${RUNNER_TEMP}/sbom.cdx.json"
+          node .noru-toolkit/scripts/sdlc_collect_and_push.mjs \
+            --repo=. \
+            --repository="${GITHUB_REPOSITORY}" \
+            --branch="${GITHUB_REF_NAME}" \
+            --commit-sha="${GITHUB_SHA}" \
+            --repo-scan \
+            --tests-passed \
+            --sbom="${RUNNER_TEMP}/sbom.cdx.json" \
+            --threat-model=security/app.otm.json \
+            --datamap=.fides/datamap.yml \
+            --ai-inventory=.noru/ai-inventory.yml \
+            --dry-run \
+            --out="${RUNNER_TEMP}/sdlc-verify.json" \
+            --summary="${GITHUB_STEP_SUMMARY}"
+
+  sdlc-push:
+    name: Compliance / sdlc-push (OIDC)
+    needs: sdlc-verify
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: noru-tech/noru-grc-engineering
+          ref: 787499106b7e1899dd9a07c3e123e3bd482a05aa # feat/sdlc-evidence-push
+          path: .noru-toolkit
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: push SDLC evidence, Privacy Data Map, and AI Inventory to Noru
+        # Fork-safe: skips cleanly with exit 0 when vars.NORU_TRUST_ID is not configured.
+        env:
+          NORU_TRUST_ID: ${{ vars.NORU_TRUST_ID }}
+          NORU_API_URL: ${{ vars.NORU_API_URL }}
+        run: |
+          npm run sbom -- "${RUNNER_TEMP}/sbom.cdx.json"
+          node .noru-toolkit/scripts/sdlc_collect_and_push.mjs \
+            --repo=. \
+            --repository="${GITHUB_REPOSITORY}" \
+            --branch="${GITHUB_REF_NAME}" \
+            --commit-sha="${GITHUB_SHA}" \
+            --repo-scan \
+            --tests-passed \
+            --sbom="${RUNNER_TEMP}/sbom.cdx.json" \
+            --threat-model=security/app.otm.json \
+            --datamap=.fides/datamap.yml \
+            --ai-inventory=.noru/ai-inventory.yml \
+            --out="${RUNNER_TEMP}/sdlc-push.json" \
+            --summary="${GITHUB_STEP_SUMMARY}"
