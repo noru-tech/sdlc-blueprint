@@ -21,10 +21,10 @@ reviews:
   require_code_owner_review: true
   require_thread_resolution: true
 ownership:
-  grc_reviewers: "@noru-tech/security"
-  privacy_reviewers: "@noru-tech/security"
-  security_reviewers: "@noru-tech/security"
-  break_glass: "@noru-tech/security"
+  grc_reviewers: "@noru-tech/maintainers"
+  privacy_reviewers: "@noru-tech/maintainers"
+  security_reviewers: "@noru-tech/maintainers"
+  break_glass: "@noru-tech/maintainers"
 exceptions:
   maximum_days: 90
   require_named_owner: true
