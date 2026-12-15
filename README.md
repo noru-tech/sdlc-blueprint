@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/assets/sdlc-blueprint-logo.png" alt="sdlc-blueprint logo" width="480">
+</p>
+
 # Noru SDLC Blueprint
 
 [![Release](https://img.shields.io/github/v/release/noru-tech/sdlc-blueprint)](https://github.com/noru-tech/sdlc-blueprint/releases/latest)
